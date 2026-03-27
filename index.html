@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaststätte Forellenhof Wüseke – Paderborn-Sennelager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0e0b;
+  --bark:#2c1f0e;
+  --earth:#4a3520;
+  --copper:#8b6b3d;
+  --brass:#c9a050;
+  --straw:#e8d5a3;
+  --cream:#f7f3ec;
+  --offwhite:#faf8f4;
+  --stone:#d4c9b5;
+  --slate:#6b6456;
+  --light-slate:#9a9186;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--offwhite);
+  color:var(--ink);
+  font-family:'Montserrat',sans-serif;
+  font-weight:300;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+
+/* GRAIN */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.02;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:72px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 3.5rem;
+  background:rgba(15,14,11,0.96);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,160,80,.18);
+}
+.nav-logo{display:flex;flex-direction:column;gap:2px;text-decoration:none;}
+.nav-logo-main{font-family:'Libre Baskerville',serif;font-size:1.05rem;letter-spacing:.06em;color:var(--cream);}
+.nav-logo-sub{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);font-weight:400;}
+.nav-links{display:flex;gap:2.8rem;list-style:none;}
+.nav-links a{
+  color:rgba(247,243,236,.6);text-decoration:none;font-size:.65rem;
+  letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:color .25s;
+  position:relative;padding-bottom:4px;
+}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--brass);transition:width .3s;}
+.nav-links a:hover{color:var(--cream);}
+.nav-links a:hover::after{width:100%;}
+.nav-tel{
+  display:inline-block;padding:.55rem 1.5rem;border:1px solid rgba(201,160,80,.5);
+  color:var(--brass);text-decoration:none;font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:500;transition:all .25s;
+}
+.nav-tel:hover{background:var(--brass);color:var(--ink);}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0d0d0a;}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 90% 70% at 30% 60%,#2a4020 0%,transparent 55%),
+    radial-gradient(ellipse 60% 80% at 75% 30%,#1a2e14 0%,transparent 60%),
+    linear-gradient(135deg,#0d150a 0%,#1c2e12 50%,#0a110d 100%);
+}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(13,13,10,.5) 0%,rgba(13,13,10,.25) 45%,rgba(13,13,10,.75) 100%);}
+.hero-img-bg{
+  position:absolute;inset:0;z-index:0;
+  background-image:url('http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_3.png');
+  background-size:cover;background-position:center;
+  filter:brightness(.65) saturate(1.05);
+  animation:hz 18s ease-in-out infinite alternate;
+}
+@keyframes hz{from{transform:scale(1.06);}to{transform:scale(1.0);}}
+
+.hero-content{position:relative;z-index:2;text-align:center;max-width:860px;padding:2rem;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:1rem;
+  font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--brass);
+  margin-bottom:2.2rem;animation:fid .8s ease both;
+}
+.hero-tag-line{width:36px;height:1px;background:var(--brass);opacity:.7;}
+.hero-h1{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(3.5rem,9vw,7.5rem);color:var(--cream);
+  line-height:1.0;letter-spacing:-.02em;margin-bottom:.6rem;
+  animation:fid .9s .1s ease both;
+}
+.hero-h1 em{font-style:italic;color:rgba(232,213,163,.85);}
+.hero-sub{
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:clamp(1.1rem,2.5vw,1.5rem);color:rgba(247,243,236,.6);
+  margin-bottom:3.5rem;letter-spacing:.03em;animation:fid .9s .2s ease both;
+}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fid .9s .35s ease both;}
+.btn-gold{
+  display:inline-block;padding:.9rem 2.8rem;background:var(--brass);
+  color:var(--ink);text-decoration:none;font-size:.65rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:600;transition:background .2s,transform .2s;
+}
+.btn-gold:hover{background:#d4a84b;transform:translateY(-2px);}
+.btn-ghost-w{
+  display:inline-block;padding:.9rem 2.8rem;border:1px solid rgba(247,243,236,.35);
+  color:var(--cream);text-decoration:none;font-size:.65rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:400;transition:all .25s;
+}
+.btn-ghost-w:hover{border-color:var(--brass);background:rgba(201,160,80,.08);}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;animation:fad 1s 1s ease both;
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(201,160,80,.8),transparent);animation:sp 2s infinite;}
+.hero-scroll span{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(201,160,80,.6);}
+@keyframes sp{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes fid{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:none;}}
+@keyframes fad{from{opacity:0;}to{opacity:1;}}
+
+/* PHOTO STRIP */
+#strip{display:grid;grid-template-columns:repeat(3,1fr);height:320px;}
+.strip-cell{overflow:hidden;position:relative;background:#111;cursor:pointer;}
+.strip-cell img{width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.05);transition:transform .7s,filter .7s;}
+.strip-cell:hover img{transform:scale(1.07);filter:brightness(.95) saturate(1.15);}
+.strip-cell-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,5,.55) 0%,transparent 55%);}
+.strip-cell-lbl{position:absolute;bottom:1.4rem;left:1.6rem;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--straw);font-weight:500;}
+
+/* SECTION COMMONS */
+section{padding:7rem 2rem;}
+.si{max-width:1120px;margin:0 auto;}
+.sl{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);font-weight:500;margin-bottom:.9rem;display:flex;align-items:center;gap:.8rem;}
+.sl::before{content:'';display:block;width:24px;height:1px;background:var(--brass);}
+h2.st{font-family:'Libre Baskerville',serif;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--bark);line-height:1.1;letter-spacing:-.01em;margin-bottom:1.6rem;}
+h2.st em{font-style:italic;color:var(--copper);}
+.lead{font-family:'EB Garamond',serif;font-size:1.18rem;color:var(--slate);max-width:560px;line-height:1.8;}
+
+/* ABOUT */
+#about{background:var(--offwhite);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;}
+.about-photos{position:relative;height:600px;}
+.about-photos::before{content:'';position:absolute;top:-16px;left:-16px;width:70px;height:70px;border-top:2px solid var(--brass);border-left:2px solid var(--brass);opacity:.5;}
+.ap-main{position:absolute;top:0;left:0;width:74%;aspect-ratio:3/4;overflow:hidden;background:#c5b99a;box-shadow:0 20px 60px rgba(44,31,14,.2);}
+.ap-main img{width:100%;height:100%;object-fit:cover;filter:brightness(.88) saturate(1.05);}
+.ap-sec{position:absolute;bottom:0;right:0;width:52%;aspect-ratio:1/1;overflow:hidden;background:#9a8c78;box-shadow:0 15px 45px rgba(44,31,14,.25);border:6px solid var(--offwhite);}
+.ap-sec img{width:100%;height:100%;object-fit:cover;filter:brightness(.85) saturate(1.05);}
+.ap-acc{position:absolute;top:42%;left:56%;width:34%;aspect-ratio:1/1.2;overflow:hidden;background:#b3a68d;box-shadow:0 10px 30px rgba(44,31,14,.2);border:5px solid var(--offwhite);}
+.ap-acc img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(1.1);}
+.about-body{color:var(--earth);font-size:.95rem;line-height:1.9;margin-bottom:1.1rem;}
+.pillars{margin-top:2.8rem;}
+.pillar{display:flex;align-items:flex-start;gap:1.4rem;padding:1.4rem 0;border-bottom:1px solid var(--stone);}
+.pillar:first-child{border-top:1px solid var(--stone);}
+.pillar-num{font-family:'Libre Baskerville',serif;font-size:1.5rem;color:var(--stone);line-height:1;flex-shrink:0;width:32px;}
+.pillar-text strong{display:block;font-family:'Libre Baskerville',serif;font-size:.95rem;color:var(--bark);margin-bottom:.2rem;}
+.pillar-text span{font-size:.85rem;color:var(--light-slate);}
+
+/* SPEISEKARTE */
+#speisekarte{background:var(--bark);position:relative;overflow:hidden;}
+#speisekarte::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,transparent,var(--brass),transparent);}
+#speisekarte .sl{color:var(--straw);}
+#speisekarte .sl::before{background:var(--straw);}
+#speisekarte h2.st{color:var(--cream);}
+#speisekarte h2.st em{color:var(--straw);}
+#speisekarte .lead{color:rgba(232,213,163,.6);}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;flex-wrap:wrap;gap:2rem;}
+.menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 5rem;}
+.mct{font-family:'Libre Baskerville',serif;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-bottom:1.8rem;padding-bottom:.8rem;border-bottom:1px solid rgba(201,160,80,.25);}
+.mr{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(247,243,236,.05);}
+.mr:last-child{border-bottom:none;}
+.mn{font-family:'EB Garamond',serif;font-size:1rem;color:rgba(247,243,236,.85);flex:1;line-height:1.4;}
+.mp{font-family:'Libre Baskerville',serif;font-size:.88rem;color:var(--brass);white-space:nowrap;}
+.ms{height:2.5rem;}
+.menu-imgs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:4rem;height:220px;}
+.mi-cell{overflow:hidden;background:#1a1510;}
+.mi-cell img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(1.05);transition:filter .5s,transform .6s;}
+.mi-cell:hover img{filter:brightness(.88) saturate(1.2);transform:scale(1.05);}
+.menu-note{margin-top:2rem;font-size:.72rem;letter-spacing:.08em;color:rgba(232,213,163,.3);text-align:center;}
+
+/* GALLERY MARQUEE */
+#gallery{background:var(--ink);overflow:hidden;height:260px;position:relative;}
+.mq-track{display:flex;gap:4px;position:absolute;top:0;left:0;height:100%;animation:mq 32s linear infinite;width:max-content;}
+.mq-track img{height:100%;width:auto;min-width:280px;object-fit:cover;filter:brightness(.65) saturate(1) grayscale(.1);flex-shrink:0;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+#gallery::before,#gallery::after{content:'';position:absolute;top:0;bottom:0;z-index:2;width:120px;pointer-events:none;}
+#gallery::before{left:0;background:linear-gradient(to right,var(--ink),transparent);}
+#gallery::after{right:0;background:linear-gradient(to left,var(--ink),transparent);}
+
+/* ZEITEN */
+#zeiten{background:var(--cream);}
+.zeiten-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+.zt{margin-top:2.5rem;width:100%;border-collapse:collapse;}
+.zt tr{border-bottom:1px solid var(--stone);}
+.zt tr:first-child{border-top:1px solid var(--stone);}
+.zt td{padding:.9rem .2rem;font-size:.88rem;color:var(--earth);vertical-align:top;}
+.zt td:first-child{font-family:'Libre Baskerville',serif;font-size:.82rem;color:var(--bark);width:52%;padding-right:1rem;}
+.zt td:last-child{font-family:'EB Garamond',serif;font-size:1rem;color:var(--copper);text-align:right;}
+.zt .cr td{color:rgba(74,53,32,.4);font-style:italic;}
+.zt-note{margin-top:1.8rem;padding:1.3rem 1.6rem;background:var(--offwhite);border-left:3px solid var(--brass);font-size:.83rem;color:var(--slate);line-height:1.7;}
+.zeiten-right{display:flex;flex-direction:column;gap:2.5rem;}
+.zeiten-photo{width:100%;aspect-ratio:4/3;overflow:hidden;background:#b3a68d;position:relative;}
+.zeiten-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.85);transition:transform .7s;}
+.zeiten-photo:hover img{transform:scale(1.04);}
+.zeiten-photo-cap{position:absolute;bottom:1.2rem;right:1.4rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,243,236,.55);}
+.phone-card{text-align:center;padding:2.2rem;border:1px solid var(--stone);background:var(--offwhite);}
+.phone-card .pl{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--brass);font-weight:500;margin-bottom:.6rem;}
+.phone-card a{font-family:'Libre Baskerville',serif;font-size:1.8rem;color:var(--bark);text-decoration:none;display:block;transition:color .2s;}
+.phone-card a:hover{color:var(--copper);}
+.phone-card small{font-size:.75rem;color:var(--light-slate);margin-top:.4rem;display:block;}
+
+/* KONTAKT */
+#kontakt{background:var(--offwhite);}
+.kontakt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+.k-items{margin-top:2.5rem;}
+.k-row{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--stone);align-items:flex-start;}
+.k-row:first-child{border-top:1px solid var(--stone);}
+.k-ico{width:42px;height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--cream);border:1px solid var(--stone);}
+.k-ico svg{stroke:var(--copper);}
+.k-lb{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--light-slate);margin-bottom:.3rem;}
+.k-vl{font-family:'EB Garamond',serif;font-size:1.05rem;color:var(--earth);line-height:1.6;}
+.k-vl a{color:var(--copper);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+.k-vl a:hover{border-color:var(--copper);}
+.map-box{height:420px;overflow:hidden;background:#cdd9c8;position:relative;}
+.map-box iframe{width:100%;height:100%;border:none;filter:grayscale(.3) contrast(1.05);}
+.map-lbl{position:absolute;top:1.2rem;left:1.2rem;background:rgba(15,14,11,.85);padding:.6rem 1.1rem;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--straw);}
+
+/* FOOTER */
+footer{background:var(--ink);padding:4rem 2rem 2.5rem;text-align:center;}
+.footer-brand{font-family:'Libre Baskerville',serif;font-size:1.6rem;color:var(--cream);letter-spacing:.04em;margin-bottom:.4rem;}
+.footer-brand em{font-style:italic;color:var(--straw);}
+.footer-tag{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--brass);margin-bottom:2.5rem;}
+.footer-hr{width:80px;height:1px;background:rgba(201,160,80,.3);margin:0 auto 2.5rem;}
+.footer-nav{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;list-style:none;margin-bottom:2.5rem;}
+.footer-nav a{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,243,236,.4);text-decoration:none;transition:color .2s;}
+.footer-nav a:hover{color:var(--brass);}
+.footer-copy{font-size:.68rem;color:rgba(247,243,236,.2);}
+
+/* REVEAL ANIMATIONS */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+.rv.in{opacity:1;transform:none;}
+.rl{opacity:0;transform:translateX(-30px);transition:opacity .8s ease,transform .8s ease;}
+.rl.in{opacity:1;transform:none;}
+.rr{opacity:0;transform:translateX(30px);transition:opacity .8s ease,transform .8s ease;}
+.rr.in{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+/* RESPONSIVE */
+@media(max-width:980px){
+  nav{padding:0 1.2rem;}
+  .nav-links,.nav-tel{display:none;}
+  .about-grid,.zeiten-grid,.kontakt-grid,.menu-cols{grid-template-columns:1fr;gap:3rem;}
+  #strip{grid-template-columns:1fr;height:auto;}
+  .strip-cell{height:220px;}
+  .about-photos{height:380px;}
+  .menu-imgs{grid-template-columns:1fr 1fr;height:160px;}
+  .menu-imgs .mi-cell:last-child{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-main">Forellenhof Wüseke</span>
+    <span class="nav-logo-sub">Gaststätte · Paderborn-Sennelager</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Willkommen</a></li>
+    <li><a href="#speisekarte">Speisekarte</a></li>
+    <li><a href="#zeiten">Öffnungszeiten</a></li>
+    <li><a href="#kontakt">Anfahrt</a></li>
+  </ul>
+  <a href="tel:052547270" class="nav-tel">05254 – 7270</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="hero-tag-line"></div>
+      Gaststätte seit Generationen
+      <div class="hero-tag-line"></div>
+    </div>
+    <h1 class="hero-h1">Forellenhof<br><em>Wüseke</em></h1>
+    <p class="hero-sub">Frische Forellen &amp; traditionelle Küche in Paderborn-Sennelager</p>
+    <div class="hero-ctas">
+      <a href="#speisekarte" class="btn-gold">Zur Speisekarte</a>
+      <a href="#kontakt" class="btn-ghost-w">Kontakt &amp; Anfahrt</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Entdecken</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div id="strip">
+  <div class="strip-cell">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_4.png" alt="Forellenhof"
+         onerror="this.parentNode.style.background='linear-gradient(135deg,#2a4020,#1a2a14)'">
+    <div class="strip-cell-ov"></div>
+    <span class="strip-cell-lbl">Frische Forellen</span>
+  </div>
+  <div class="strip-cell">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_5.png" alt="Forellenhof"
+         onerror="this.parentNode.style.background='linear-gradient(135deg,#3a2a14,#2a1e0e)'">
+    <div class="strip-cell-ov"></div>
+    <span class="strip-cell-lbl">Gemütliche Gaststätte</span>
+  </div>
+  <div class="strip-cell">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/droppedImage.png" alt="Forellenhof"
+         onerror="this.parentNode.style.background='linear-gradient(135deg,#1a3020,#0e1a10)'">
+    <div class="strip-cell-ov"></div>
+    <span class="strip-cell-lbl">Natur und Genuss</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="si">
+    <div class="about-grid">
+      <!-- Photo collage -->
+      <div class="about-photos rl">
+        <div class="ap-main">
+          <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_3.png" alt="Forellenhof Außenansicht"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(160deg,#3e5e42,#2d4530)'">
+        </div>
+        <div class="ap-sec">
+          <img src="http://www.forellenhof-wueseke.de/Speisekarte_files/shapeimage_1.png" alt="Forelle"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(160deg,#6b5030,#4a3520)'">
+        </div>
+        <div class="ap-acc">
+          <img src="http://www.forellenhof-wueseke.de/Startseite_files/droppedImage_1.png" alt="Gaststätte"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(160deg,#4a6040,#2d4530)'">
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="rr">
+        <p class="sl rv">Herzlich Willkommen</p>
+        <h2 class="st rv d1">Ein Ort für <em>Gastlichkeit<br>und Tradition</em></h2>
+        <p class="lead rv d2">Der Forellenhof Wüseke steht für bodenständige, ehrliche Küche — seit Generationen ein fester Bestandteil des Paderborner Gastgewerbes.</p>
+        <p class="about-body rv d3" style="margin-top:1.5rem;">Im Mittelpunkt unserer Küche steht die frische Forelle — blau oder gebraten, mit Butter und Salzkartoffeln zubereitet, wie es die Tradition verlangt. Ergänzt durch klassische deutsche Gerichte und hausgemachte Desserts bieten wir Ihnen ein vollständiges Gastronomieerlebnis.</p>
+        <p class="about-body rv d4">Ob ein entspannter Mittagstisch, ein Familienausflug oder ein festliches Abendessen — im Forellenhof Wüseke sind Sie herzlich willkommen.</p>
+        <div class="pillars rv">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <div class="pillar-text">
+              <strong>Frische Forellen</strong>
+              <span>Das Herzstück unserer Küche — täglich frisch zubereitet</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <div class="pillar-text">
+              <strong>Traditionelle Küche</strong>
+              <span>Klassische deutsche Gerichte mit Sorgfalt gekocht</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <div class="pillar-text">
+              <strong>Familiäre Gastlichkeit</strong>
+              <span>Herzliche Atmosphäre, bei der man sich wohlfühlt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEISEKARTE -->
+<section id="speisekarte">
+  <div class="si">
+    <div class="menu-head">
+      <div>
+        <p class="sl rv">Unsere Gerichte</p>
+        <h2 class="st rv d1">Die <em>Speisekarte</em></h2>
+        <p class="lead rv d2">Frisch zubereitet, mit regionalen Zutaten und handwerklichem Anspruch.</p>
+      </div>
+    </div>
+
+    <div class="menu-cols rv">
+      <div>
+        <div class="mct">Forellen</div>
+        <div class="mr"><span class="mn">Forelle blau oder gebraten mit Butter und Salzkartoffeln</span><span class="mp">15,60 €</span></div>
+        <div class="mr"><span class="mn">Zwei Forellen blau oder gebraten mit Butter und Salzkartoffeln</span><span class="mp">28,90 €</span></div>
+        <div class="mr"><span class="mn">Forelle gebraten mit Mandeln, Butter und Salzkartoffeln</span><span class="mp">14,80 €</span></div>
+        <div class="ms"></div>
+        <div class="mct">Fleischgerichte</div>
+        <div class="mr"><span class="mn">Rahmschnitzel mit Salzkartoffeln</span><span class="mp">14,50 €</span></div>
+        <div class="mr"><span class="mn">Rahmschnitzelchen mit Salzkartoffeln</span><span class="mp">8,40 €</span></div>
+        <div class="ms"></div>
+        <div class="mct">Kleine Gerichte</div>
+        <div class="mr"><span class="mn">4 Fischstäbchen mit Bratkartoffeln</span><span class="mp">5,60 €</span></div>
+        <div class="mr"><span class="mn">Strammer Max</span><span class="mp">8,90 €</span></div>
+      </div>
+      <div>
+        <div class="mct">Suppen &amp; Salate</div>
+        <div class="mr"><span class="mn">Klare Kraftbrühe mit Einlage</span><span class="mp">–</span></div>
+        <div class="mr"><span class="mn">Grüner Salat in Sahne-Joghurt</span><span class="mp">4,50 €</span></div>
+        <div class="mr"><span class="mn">Bohnensalat</span><span class="mp">3,30 €</span></div>
+        <div class="ms"></div>
+        <div class="mct">Desserts</div>
+        <div class="mr"><span class="mn">Welfenspeise</span><span class="mp">3,30 €</span></div>
+        <div class="mr"><span class="mn">Gemischtes Eis</span><span class="mp">4,60 €</span></div>
+        <div class="mr"><span class="mn">Vanilleeis mit heißen Kirschen</span><span class="mp">4,80 €</span></div>
+        <div class="mr"><span class="mn">Vanilleeis mit heißen Himbeeren</span><span class="mp">6,60 €</span></div>
+        <div class="mr"><span class="mn">Rote Grütze mit Vanilleeis oder Schlagsahne</span><span class="mp">6,60 €</span></div>
+        <div class="mr"><span class="mn">Vanilleeis mit heißen Himbeeren (klein)</span><span class="mp">5,90 €</span></div>
+      </div>
+    </div>
+
+    <div class="menu-imgs rv">
+      <div class="mi-cell"><img src="http://www.forellenhof-wueseke.de/Speisekarte_files/shapeimage_2.png" alt="Speisekarte" onerror="this.parentNode.style.background='#2a2018'"></div>
+      <div class="mi-cell"><img src="http://www.forellenhof-wueseke.de/Speisekarte_files/droppedImage.png" alt="Speisekarte" onerror="this.parentNode.style.background='#1e2818'"></div>
+      <div class="mi-cell"><img src="http://www.forellenhof-wueseke.de/Speisekarte_files/shapeimage_4.png" alt="Speisekarte" onerror="this.parentNode.style.background='#251810'"></div>
+    </div>
+    <p class="menu-note">Alle Preise inkl. MwSt. · Änderungen vorbehalten · Bitte fragen Sie nach unseren Tagesempfehlungen</p>
+  </div>
+</section>
+
+<!-- GALLERY MARQUEE -->
+<div id="gallery">
+  <div class="mq-track" id="mqTrack">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_3.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_4.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_5.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/droppedImage.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/droppedImage_1.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/droppedImage_2.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Speisekarte_files/shapeimage_1.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Speisekarte_files/shapeimage_3.png" alt="" onerror="this.style.display='none'">
+    <!-- duplicate for seamless scroll -->
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_3.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_4.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_5.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/droppedImage.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/droppedImage_1.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Startseite_files/droppedImage_2.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Speisekarte_files/shapeimage_1.png" alt="" onerror="this.style.display='none'">
+    <img src="http://www.forellenhof-wueseke.de/Speisekarte_files/shapeimage_3.png" alt="" onerror="this.style.display='none'">
+  </div>
+</div>
+
+<!-- ÖFFNUNGSZEITEN -->
+<section id="zeiten">
+  <div class="si">
+    <div class="zeiten-grid">
+      <div class="rl">
+        <p class="sl">Wann wir für Sie da sind</p>
+        <h2 class="st">Öffnungs<em>zeiten</em></h2>
+        <table class="zt">
+          <tbody>
+            <tr><td>Mittwoch – Freitag</td><td></td></tr>
+            <tr><td style="padding-left:1.2rem;font-size:.8rem;opacity:.7;">Mittagstisch</td><td>11:45 – 14:30 Uhr</td></tr>
+            <tr><td style="padding-left:1.2rem;font-size:.8rem;opacity:.7;">Abendessen</td><td>17:30 – 21:30 Uhr</td></tr>
+            <tr><td>Samstag &amp; Sonntag</td><td></td></tr>
+            <tr><td style="padding-left:1.2rem;font-size:.8rem;opacity:.7;">Mittagstisch</td><td>11:45 – 14:30 Uhr</td></tr>
+            <tr><td style="padding-left:1.2rem;font-size:.8rem;opacity:.7;">Abendessen</td><td>17:30 – 21:30 Uhr</td></tr>
+            <tr class="cr"><td>Montag &amp; Dienstag</td><td>Ruhetag</td></tr>
+          </tbody>
+        </table>
+        <div class="zt-note">An gesetzlichen Feiertagen kann die Öffnungszeit abweichen. Für aktuelle Informationen erreichen Sie uns telefonisch.</div>
+      </div>
+      <div class="zeiten-right rr">
+        <div class="zeiten-photo">
+          <img src="http://www.forellenhof-wueseke.de/Startseite_files/shapeimage_5.png" alt="Forellenhof"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#3e5e42,#2d4530)'">
+          <span class="zeiten-photo-cap">Forellenhof Wüseke</span>
+        </div>
+        <div class="phone-card">
+          <p class="pl">Telefonische Reservierung</p>
+          <a href="tel:052547270">05254 – 7270</a>
+          <small>Wir freuen uns auf Ihre Anfrage</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="si">
+    <div class="kontakt-grid">
+      <div class="rl">
+        <p class="sl">Finden Sie uns</p>
+        <h2 class="st">Kontakt &amp;<br><em>Anfahrt</em></h2>
+        <div class="k-items">
+          <div class="k-row">
+            <div class="k-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="k-lb">Adresse</p>
+              <p class="k-vl">Bielefelder Straße 205<br>33104 Paderborn-Sennelager</p>
+            </div>
+          </div>
+          <div class="k-row">
+            <div class="k-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="k-lb">Telefon</p>
+              <p class="k-vl"><a href="tel:052547270">05254 – 7270</a></p>
+            </div>
+          </div>
+          <div class="k-row">
+            <div class="k-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <p class="k-lb">E-Mail</p>
+              <p class="k-vl"><a href="mailto:info@forellenhof-wueseke.de">info@forellenhof-wueseke.de</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rr">
+        <div class="map-box">
+          <div class="map-lbl">Paderborn-Sennelager</div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2471!2d8.748!3d51.751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47ba5430b0c72d5b%3A0x1!2sBielefelder+Str.+205%2C+33104+Paderborn!5e0!3m2!1sde!2sde!4v1"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Karte Forellenhof Wüseke">
+          </iframe>
+        </div>
+        <div style="margin-top:1rem;text-align:right;">
+          <a href="https://maps.google.com/?q=Bielefelder+Straße+205+33104+Paderborn" target="_blank" rel="noopener"
+             style="font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;"
+             onmouseover="this.style.borderColor='var(--copper)'" onmouseout="this.style.borderColor='transparent'">
+            Route in Google Maps öffnen
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Forellenhof <em>Wüseke</em></div>
+  <div class="footer-tag">Gaststätte · Paderborn-Sennelager</div>
+  <div class="footer-hr"></div>
+  <ul class="footer-nav">
+    <li><a href="#about">Willkommen</a></li>
+    <li><a href="#speisekarte">Speisekarte</a></li>
+    <li><a href="#zeiten">Öffnungszeiten</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="tel:052547270">05254 – 7270</a></li>
+    <li><a href="mailto:info@forellenhof-wueseke.de">info@forellenhof-wueseke.de</a></li>
+  </ul>
+  <div class="footer-copy">Bielefelder Straße 205 · 33104 Paderborn-Sennelager &nbsp;·&nbsp; &copy; 2025 Gaststätte Forellenhof Wüseke</div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.rv,.rl,.rr').forEach(el=>obs.observe(el));
+
+// Marquee pause on hover
+const mq = document.getElementById('mqTrack');
+if(mq){
+  mq.addEventListener('mouseenter',()=>mq.style.animationPlayState='paused');
+  mq.addEventListener('mouseleave',()=>mq.style.animationPlayState='running');
+}
+
+// Nav scroll active
+const sects = [...document.querySelectorAll('section[id]')];
+const navLinks = [...document.querySelectorAll('.nav-links a')];
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sects.forEach(s=>{ if(window.scrollY>=s.offsetTop-100) cur=s.id; });
+  navLinks.forEach(a=>{
+    const act = a.getAttribute('href')==='#'+cur;
+    a.style.color = act ? 'var(--cream)' : '';
+  });
+},{passive:true});
+</script>
+</body>
+</html>
